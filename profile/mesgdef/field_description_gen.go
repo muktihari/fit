@@ -72,7 +72,7 @@ func (m *FieldDescription) Reset(mesg *proto.Message) {
 	*m = FieldDescription{
 		DeveloperDataIndex:    vals[0].Uint8(),
 		FieldDefinitionNumber: vals[1].Uint8(),
-		FitBaseTypeId:         basetype.BaseType((vals[2]).Uint8()),
+		FitBaseTypeId:         basetype.FromByte((vals[2]).Uint8()),
 		FieldName:             vals[3].SliceString(),
 		Array:                 vals[4].Uint8(),
 		Components:            vals[5].String(),

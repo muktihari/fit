@@ -69,6 +69,40 @@ const (
 	Uint64zInvalid uint64 = 0              // 0x0000000000000000
 )
 
+// FromByte creates BaseType from given v masked by BaseTypeNumMask,
+// if not valid, BaseType(v) will be returned.
+//
+// e.g.
+//   - 0x03 -> Sint16 (0x83)
+//   - 0x83 -> Sint16 (0x83)
+func FromByte(v byte) BaseType {
+	var knowns = [...]BaseType{
+		Enum,
+		Sint8,
+		Uint8,
+		Sint16,
+		Uint16,
+		Sint32,
+		Uint32,
+		String,
+		Float32,
+		Float64,
+		Uint8z,
+		Uint16z,
+		Uint32z,
+		Byte,
+		Sint64,
+		Uint64,
+		Uint64z,
+	}
+
+	if x := v & BaseTypeNumMask; x < byte(len(knowns)) {
+		return knowns[x]
+	}
+
+	return BaseType(v)
+}
+
 // FromString convert given s into BaseType, if not valid 255 will be returned.
 func FromString(s string) BaseType {
 	switch s {
