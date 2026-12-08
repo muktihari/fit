@@ -565,7 +565,7 @@ func (d *Decoder) decodeMessageDefinition(header byte) error {
 		fieldDef := proto.FieldDefinition{
 			Num:      b[0],
 			Size:     b[1],
-			BaseType: basetype.BaseType(b[2]),
+			BaseType: basetype.FromByte(b[2]),
 		}
 		if !fieldDef.BaseType.Valid() {
 			return fmt.Errorf("message definition number: %s(%d): fields[%d].BaseType: %s: %w",

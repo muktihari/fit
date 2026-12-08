@@ -478,7 +478,7 @@ func (b *Builder) transformTypedValue(num byte, fieldType, array string, fixedAr
 	typ := baseTypeReplacer.Replace(baseTypeTitleCase)
 
 	if fieldType == "fit_base_type" {
-		return fmt.Sprintf("basetype.BaseType((vals[%d]).%s())", num, typ)
+		return fmt.Sprintf("basetype.FromByte((vals[%d]).%s())", num, typ)
 	}
 
 	if array != "" && strings.HasSuffix(typ, "z") {

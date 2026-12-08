@@ -13,6 +13,42 @@ import (
 	"github.com/muktihari/fit/profile/basetype"
 )
 
+func TestFrom(t *testing.T) {
+	tt := []struct {
+		v        byte
+		baseType basetype.BaseType
+	}{
+		{v: 0, baseType: basetype.Enum},
+		{v: 1, baseType: basetype.Sint8},
+		{v: 2, baseType: basetype.Uint8},
+		{v: 3, baseType: basetype.Sint16},
+		{v: 0x83, baseType: basetype.Sint16},
+		{v: 4, baseType: basetype.Uint16},
+		{v: 5, baseType: basetype.Sint32},
+		{v: 6, baseType: basetype.Uint32},
+		{v: 7, baseType: basetype.String},
+		{v: 8, baseType: basetype.Float32},
+		{v: 9, baseType: basetype.Float64},
+		{v: 10, baseType: basetype.Uint8z},
+		{v: 11, baseType: basetype.Uint16z},
+		{v: 12, baseType: basetype.Uint32z},
+		{v: 13, baseType: basetype.Byte},
+		{v: 14, baseType: basetype.Sint64},
+		{v: 15, baseType: basetype.Uint64},
+		{v: 16, baseType: basetype.Uint64z},
+		{v: 17, baseType: basetype.BaseType(17)},
+	}
+
+	for _, tc := range tt {
+		t.Run(fmt.Sprintf("%v", tc.v), func(t *testing.T) {
+			baseType := basetype.FromByte(tc.v)
+			if baseType != tc.baseType {
+				t.Fatalf("expected: %v, got: %v", tc.baseType, baseType)
+			}
+		})
+	}
+}
+
 func TestFromStringAndString(t *testing.T) {
 	tt := []struct {
 		s        string

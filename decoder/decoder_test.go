@@ -1520,7 +1520,7 @@ func TestDecodeMessageDefinition(t *testing.T) {
 				mesgDef := proto.MessageDefinition{
 					Header: proto.MesgDefinitionMask,
 					FieldDefinitions: []proto.FieldDefinition{
-						{Num: 48, Size: 10, BaseType: basetype.BaseType(48)},
+						{Num: 48, Size: 10, BaseType: basetype.BaseType(17)},
 					},
 				}
 				buf, _ := mesgDef.MarshalAppend(nil)
