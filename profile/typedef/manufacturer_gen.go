@@ -265,6 +265,8 @@ const (
 	ManufacturerRockbros                   Manufacturer = 359
 	ManufacturerPurpleDogCustom            Manufacturer = 361
 	ManufacturerNua                        Manufacturer = 362
+	ManufacturerTrainerKit                 Manufacturer = 363
+	ManufacturerYakuru                     Manufacturer = 364
 	ManufacturerActigraphcorp              Manufacturer = 5759
 	ManufacturerInvalid                    Manufacturer = 0xFFFF
 )
@@ -777,6 +779,10 @@ func (m Manufacturer) String() string {
 		return "purple_dog_custom"
 	case ManufacturerNua:
 		return "nua"
+	case ManufacturerTrainerKit:
+		return "trainer_kit"
+	case ManufacturerYakuru:
+		return "yakuru"
 	case ManufacturerActigraphcorp:
 		return "actigraphcorp"
 	default:
@@ -1291,6 +1297,10 @@ func ManufacturerFromString(s string) Manufacturer {
 		return ManufacturerPurpleDogCustom
 	case "nua":
 		return ManufacturerNua
+	case "trainer_kit":
+		return ManufacturerTrainerKit
+	case "yakuru":
+		return ManufacturerYakuru
 	case "actigraphcorp":
 		return ManufacturerActigraphcorp
 	default:
@@ -1553,6 +1563,8 @@ func ListManufacturer() []Manufacturer {
 		ManufacturerRockbros,
 		ManufacturerPurpleDogCustom,
 		ManufacturerNua,
+		ManufacturerTrainerKit,
+		ManufacturerYakuru,
 		ManufacturerActigraphcorp,
 	}
 }
