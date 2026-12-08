@@ -124,6 +124,7 @@ const (
 	SubSportRally                SubSport = 125 // Motor sports
 	SubSportPoolTriathlon        SubSport = 126 // Multisport
 	SubSportEBikeEnduro          SubSport = 127 // Cycling
+	SubSportStation              SubSport = 147 // Multisport
 	SubSportAll                  SubSport = 254
 	SubSportInvalid              SubSport = 0xFF
 )
@@ -354,6 +355,8 @@ func (s SubSport) String() string {
 		return "pool_triathlon"
 	case SubSportEBikeEnduro:
 		return "e_bike_enduro"
+	case SubSportStation:
+		return "station"
 	case SubSportAll:
 		return "all"
 	default:
@@ -586,6 +589,8 @@ func SubSportFromString(s string) SubSport {
 		return SubSportPoolTriathlon
 	case "e_bike_enduro":
 		return SubSportEBikeEnduro
+	case "station":
+		return SubSportStation
 	case "all":
 		return SubSportAll
 	default:
@@ -707,6 +712,7 @@ func ListSubSport() []SubSport {
 		SubSportRally,
 		SubSportPoolTriathlon,
 		SubSportEBikeEnduro,
+		SubSportStation,
 		SubSportAll,
 	}
 }

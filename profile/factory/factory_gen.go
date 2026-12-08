@@ -599,6 +599,7 @@ var mesgs = [...]*[256]*proto.FieldBase{
 					Maps: []proto.SubFieldMap{
 						0: {RefFieldNum: 6 /* sub_sport */, RefFieldValue: 20 /* strength_training */},
 						1: {RefFieldNum: 5 /* sport */, RefFieldValue: 62 /* hiit */},
+						2: {RefFieldNum: 6 /* sub_sport */, RefFieldValue: 147 /* station */},
 					}},
 				1: {Name: "total_strides", Type: profile.Uint32 /* basetype.Uint32 */, Scale: 1, Units: "strides",
 					Maps: []proto.SubFieldMap{
