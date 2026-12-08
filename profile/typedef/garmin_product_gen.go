@@ -30,6 +30,8 @@ const (
 	GarminProductGen3BsmSingleByteProductId  GarminProduct = 15 // gen3_bsm model for Bike Speed ANT+ messaging
 	GarminProductGen3BcmSingleByteProductId  GarminProduct = 16 // gen3_bcm model for Bike Cadence ANT+ messaging
 	GarminProductHrmFitSingleByteProductId   GarminProduct = 22
+	GarminProductHrm200SingleByteProductId   GarminProduct = 23
+	GarminProductHrm600SingleByteProductId   GarminProduct = 24
 	GarminProductOhr                         GarminProduct = 255 // Garmin Wearable Optical Heart Rate Sensor for ANT+ HR Profile Broadcasting
 	GarminProductFr301China                  GarminProduct = 473
 	GarminProductFr301Japan                  GarminProduct = 474
@@ -462,6 +464,7 @@ const (
 	GarminProductFenix7ProSolarNoWifi        GarminProduct = 4595
 	GarminProductVenuX1                      GarminProduct = 4603
 	GarminProductHrm200                      GarminProduct = 4606
+	GarminProductHrm600                      GarminProduct = 4607
 	GarminProductVivoactive6                 GarminProduct = 4625
 	GarminProductFenix8Pro                   GarminProduct = 4631
 	GarminProductEdge550                     GarminProduct = 4633
@@ -558,6 +561,10 @@ func (g GarminProduct) String() string {
 		return "gen3_bcm_single_byte_product_id"
 	case GarminProductHrmFitSingleByteProductId:
 		return "hrm_fit_single_byte_product_id"
+	case GarminProductHrm200SingleByteProductId:
+		return "hrm_200_single_byte_product_id"
+	case GarminProductHrm600SingleByteProductId:
+		return "hrm_600_single_byte_product_id"
 	case GarminProductOhr:
 		return "OHR"
 	case GarminProductFr301China:
@@ -1422,6 +1429,8 @@ func (g GarminProduct) String() string {
 		return "venu_x1"
 	case GarminProductHrm200:
 		return "hrm_200"
+	case GarminProductHrm600:
+		return "hrm_600"
 	case GarminProductVivoactive6:
 		return "vivoactive6"
 	case GarminProductFenix8Pro:
@@ -1574,6 +1583,10 @@ func GarminProductFromString(s string) GarminProduct {
 		return GarminProductGen3BcmSingleByteProductId
 	case "hrm_fit_single_byte_product_id":
 		return GarminProductHrmFitSingleByteProductId
+	case "hrm_200_single_byte_product_id":
+		return GarminProductHrm200SingleByteProductId
+	case "hrm_600_single_byte_product_id":
+		return GarminProductHrm600SingleByteProductId
 	case "OHR":
 		return GarminProductOhr
 	case "fr301_china":
@@ -2438,6 +2451,8 @@ func GarminProductFromString(s string) GarminProduct {
 		return GarminProductVenuX1
 	case "hrm_200":
 		return GarminProductHrm200
+	case "hrm_600":
+		return GarminProductHrm600
 	case "vivoactive6":
 		return GarminProductVivoactive6
 	case "fenix8_pro":
@@ -2573,6 +2588,8 @@ func ListGarminProduct() []GarminProduct {
 		GarminProductGen3BsmSingleByteProductId,
 		GarminProductGen3BcmSingleByteProductId,
 		GarminProductHrmFitSingleByteProductId,
+		GarminProductHrm200SingleByteProductId,
+		GarminProductHrm600SingleByteProductId,
 		GarminProductOhr,
 		GarminProductFr301China,
 		GarminProductFr301Japan,
@@ -3005,6 +3022,7 @@ func ListGarminProduct() []GarminProduct {
 		GarminProductFenix7ProSolarNoWifi,
 		GarminProductVenuX1,
 		GarminProductHrm200,
+		GarminProductHrm600,
 		GarminProductVivoactive6,
 		GarminProductFenix8Pro,
 		GarminProductEdge550,

@@ -1284,7 +1284,7 @@ func (m *Session) ToMesg(options *Options) proto.Message {
 //   - name: "total_cycles", units: "cycles" , value: m.TotalCycles
 func (m *Session) GetTotalCycles() (name string, value any) {
 	switch m.SubSport {
-	case typedef.SubSportStrengthTraining:
+	case typedef.SubSportStrengthTraining, typedef.SubSportStation:
 		return "total_reps", uint32(m.TotalCycles)
 	}
 	switch m.Sport {
